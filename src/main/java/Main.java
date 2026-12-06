@@ -2,7 +2,7 @@ import day_3.Solution;
 
 void main() {
     Solution solution = new Solution();
-    int sol = solution.get();
+    int sol = solution.getPartOne();
 
     System.out.println(sol);
 }

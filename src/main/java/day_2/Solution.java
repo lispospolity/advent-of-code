@@ -15,13 +15,13 @@ public class Solution {
         initColors();
     }
 
-    public int get() {
+    public int getPartOne() {
         String moves = getInput();
 
         return calculateMoves(moves);
     }
 
-    public int getLongest() {
+    public int getPartTwo() {
         String moves = getInput();
 
         char[] rearranged = rearrange(moves.toCharArray());

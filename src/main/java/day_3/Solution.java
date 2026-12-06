@@ -6,7 +6,42 @@ import java.util.List;
 
 public class Solution {
 
-    public int get() {
+    public int getPartOne() {
+        int counter = 0;
+
+        char[][] forest = getInputToMap();
+
+        for (int y = 0; y < forest.length; y++) {
+            char[] forestLine = forest[y];
+
+            for (int x = 0; x < forestLine.length; x++) {
+                char spot = forestLine[x];
+                if (spot != '#') continue;
+
+                int left = x;
+                int right = x+1;
+                if (right >= forestLine.length) continue;
+
+                while (right < forestLine.length) {
+                    if (forestLine[right] != '#') {
+                        right++;
+                        continue;
+                    }
+                    int distance = right - left;
+
+                    if (y+distance >= forest.length) break;
+                    if (forest[y+distance][left] == '#' && forest[y+distance][right] == '#') counter++;
+                    right++;
+                }
+            }
+
+        }
+
+        return counter;
+    }
+
+
+    public int getPartTwo() {
         int counter = 0;
 
         char[][] forest = getInputToMap();
