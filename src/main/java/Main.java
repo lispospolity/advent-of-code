@@ -1,8 +1,8 @@
-import day_2.Solution;
+import day_3.Solution;
 
 void main() {
     Solution solution = new Solution();
-    int sol = solution.getLongest();
+    int sol = solution.get();
 
     System.out.println(sol);
 }
