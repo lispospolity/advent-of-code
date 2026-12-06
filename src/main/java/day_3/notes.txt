@@ -1,0 +1,21 @@
+# . # . #
+. . . . .
+# . # . #
+. . . . .
+# . # . #
+
+no need to look up if checking every char on every line separately (square thingy)
+
+this will require a butt ton of ifs and continues when out of bounds because out of bounds will absolutely happen a lot with my current idea of optimizing it by not implementing a loop for every problem.
+
+my idea: 
+1. get first # in a horizontal line (continue on dots)
+    A. going right from the # look for a second hash and get a line
+        a. try to apply the distance between the first hash and second hash down
+        b. if both left hash and right hash have their equivalent hashes down add to the counter
+    B. move the right to second hash index + 1 and repeat a and b if found another #
+    C. very important - after finding all squares for one hash move the left pointer to the right until
+       you find more, once found repeat from A.
+
+tips:
+1. mark those as left and right and go by them in that way, don't foolishly skip a line once done with all permutations of first # squares
