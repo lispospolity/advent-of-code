@@ -42,6 +42,8 @@ public class Solution {
 
 
     public int getPartTwo() {
+        if (true) throw new UnsupportedOperationException("Not implemented yet");
+
         int counter = 0;
 
         char[][] forest = getInputToMap();
