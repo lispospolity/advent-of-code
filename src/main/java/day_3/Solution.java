@@ -47,7 +47,10 @@ public class Solution {
 
 
     public int getPartTwo() {
-        // duplicates are DEFEATED with the worst and the least optimal solution I could come up with, my solution: 1413
+        // duplicates are DEFEATED with the worst and the least optimal solution I could come up with (thats the commented version), my solution: 1413
+        //current uncommented version understands that my solution is always multiplied by two because of the conditions and just does counter/2
+        //^ its also way faster
+
 
         char[][] forest = getInputToMap();
         List<Point> hashes = new ArrayList<>();
@@ -86,13 +89,13 @@ public class Solution {
                     if (point2.getY() < 0 || point2.getY() >= forest.length) continue;
 
                     //duplication checks (only allow for squares below the highest hash)
-                    if (point1.getY() < firstHash.getY()) continue;
-                    if (point2.getY() < firstHash.getY()) continue;
+                    if (point1.getY() <= firstHash.getY()) continue;
+                    if (point2.getY() <= firstHash.getY()) continue;
 
                     if (forest[point1.getY()][point1.getX()] == '#' && forest[point2.getY()][point2.getX()] == '#') {
-                        if (isInList(firstHash, secondHash, point1, point2)) continue;
+                        //if (isInList(firstHash, secondHash, point1, point2)) continue;
 
-                        addToList(firstHash, secondHash, point1, point2);
+                        //addToList(firstHash, secondHash, point1, point2);
                         counter++;
                     }
                 }
@@ -100,7 +103,7 @@ public class Solution {
             }
         }
 
-        return counter;
+        return counter/2;
     }
 
     private void addToList(Point point1, Point point2, Point point3, Point point4) {
