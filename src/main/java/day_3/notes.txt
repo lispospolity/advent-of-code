@@ -19,3 +19,46 @@ my idea:
 
 tips:
 1. mark those as left and right and go by them in that way, don't foolishly skip a line once done with all permutations of first # squares
+
+
+
+part 2:
+
+first things first. the second part absolutely sucks
+
+I most likely will make a list of coordinates on which the hashes reside and iterate over each one of these hashes twice
+basically a:
+for (firstHash : hashes) {
+    for (secondHash : hashes) {
+        if (secondHash.getY() < firstHash.getY()) continue;
+    }
+}
+
+If check is to rule out hashes above the initial "firstHash", this will be my way of countering duplicates because if I go over every hash
+looking only down, then it should be somewhat fine ig. edit: it's in fact not fine.
+
+and now for the math!!! yay!!!
+
+. # . . . .
+. . . . . #
+. . . . . .
+. . . . . .
+# . . . . .
+. . . . # .
+
+One issue with duplicates I have found by looking at this example is that, even if I look only down there will be the duplicates on line 46 and 43
+coming from the second loop. The first loop should be safe for now.
+(looking at the example above)
+
+. . # . . .
+. . . . . .
+. . . . . #
+# . . . . .
+. . . . . .
+. . . # . .
+
+That's so fucking hard man
+
+progress report 1: I have successfully created code that calculates all that, however I have yet to handle the duplicates.
+Current idea for duplicates: make some type of register of which squares were already counted and just check it - very lazy, but effective
+(assuming I manage to get the points in some way into a map, maybe some kind of Point[4] because my square class cannot handle that well (I suck))
