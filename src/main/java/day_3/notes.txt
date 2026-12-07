@@ -62,3 +62,8 @@ That's so fucking hard man
 progress report 1: I have successfully created code that calculates all that, however I have yet to handle the duplicates.
 Current idea for duplicates: make some type of register of which squares were already counted and just check it - very lazy, but effective
 (assuming I manage to get the points in some way into a map, maybe some kind of Point[4] because my square class cannot handle that well (I suck))
+
+new idea: I will first attempt to handle this with math, only allow for squares below the initial firstHash
+
+last answer: I tried the second idea, but failed miserably due to the way how those conflicts work, so I just combined both of the ideas
+this solution is very very very VERY VERY and one more goddamn very suboptimal, im 100% sure this can be done way better, but it's not leet code!!!

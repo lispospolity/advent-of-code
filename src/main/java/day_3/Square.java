@@ -54,14 +54,14 @@ public class Square {
         List<Simple> points = new ArrayList<>();
 
         Simple possibility1 = new Simple(
-                new Point(point1.getX()+yDiff, point1.getY()+xDiff),
-                new Point(point2.getX()+yDiff, point2.getY()+xDiff)
+                new Point(point1.getX()+yDiff, point1.getY()-xDiff),
+                new Point(point2.getX()+yDiff, point2.getY()-xDiff)
         );
         points.add(possibility1);
 
         Simple possibility2 = new Simple(
-                new Point(point1.getX()-yDiff, point1.getY()-xDiff),
-                new Point(point2.getX()-yDiff, point2.getY()-xDiff)
+                new Point(point1.getX()-yDiff, point1.getY()+xDiff),
+                new Point(point2.getX()-yDiff, point2.getY()+xDiff)
         );
         points.add(possibility2);
 
