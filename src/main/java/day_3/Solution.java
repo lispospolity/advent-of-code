@@ -45,12 +45,63 @@ public class Solution {
         return counter;
     }
 
-
     public int getPartTwo() {
-        // duplicates are DEFEATED with the worst and the least optimal solution I could come up with (thats the commented version), my solution: 1413
-        //current uncommented version understands that my solution is always multiplied by two because of the conditions and just does counter/2
-        //^ its also way faster
+        char[][] forest = getInputToMap();
+        List<Point> hashes = new ArrayList<>();
 
+        for (int y = 0; y < forest.length; y++) {
+            char[] forestLine = forest[y];
+
+            for (int x = 0; x < forestLine.length; x++) {
+                char spot = forestLine[x];
+                if (spot != '#') continue;
+
+                hashes.add(new Point(x, y));
+            }
+        }
+        int counter = 0;
+
+        for (Point firstHash: hashes) {
+
+            for (Point secondHash : hashes) {
+                if (firstHash.equals(secondHash)) continue;
+
+                //smaller than because y is inverted
+                if (secondHash.getY() < firstHash.getY()) continue;
+
+                Simple simple = new Simple(firstHash, secondHash);
+                List<Simple> possibilities = Square.getPossiblePoints(simple);
+
+                for (Simple possibility : possibilities) {
+                    Point point1 = possibility.getPoint1();
+                    Point point2 = possibility.getPoint2();
+
+                    //out of bounds guards
+                    if (point1.getX() < 0 || point1.getX() >= forest.length) continue;
+                    if (point1.getY() < 0 || point1.getY() >= forest.length) continue;
+                    if (point2.getX() < 0 || point2.getX() >= forest.length) continue;
+                    if (point2.getY() < 0 || point2.getY() >= forest.length) continue;
+
+                    //duplication checks (only allow for squares below the highest hash)
+                    if (point1.getY() <= firstHash.getY()) continue;
+                    if (point2.getY() <= firstHash.getY()) continue;
+
+                    if (forest[point1.getY()][point1.getX()] == '#' && forest[point2.getY()][point2.getX()] == '#') {
+                        if (isInList(firstHash, secondHash, point1, point2)) continue;
+
+                        addToList(firstHash, secondHash, point1, point2);
+                        counter++;
+                    }
+                }
+
+            }
+        }
+
+        return counter/2;
+    }
+
+    public int getPartTwoOptimized() {
+        // this current code is duplicating every square it finds so an optimized solution is just dividing them by 2
 
         char[][] forest = getInputToMap();
         List<Point> hashes = new ArrayList<>();
@@ -93,9 +144,6 @@ public class Solution {
                     if (point2.getY() <= firstHash.getY()) continue;
 
                     if (forest[point1.getY()][point1.getX()] == '#' && forest[point2.getY()][point2.getX()] == '#') {
-                        //if (isInList(firstHash, secondHash, point1, point2)) continue;
-
-                        //addToList(firstHash, secondHash, point1, point2);
                         counter++;
                     }
                 }
