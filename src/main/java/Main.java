@@ -1,4 +1,4 @@
-import day_3.Solution;
+import day_4.Solution;
 
 void main() {
     Solution solution = new Solution();
