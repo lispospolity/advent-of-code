@@ -40,6 +40,8 @@ public class Barcode {
     }
 
     private char[] applyPaddingToArray(char[] array, int desiredDivisor) {
+        if (array.length % desiredDivisor == 0) return array;
+
         int remainder = array.length % desiredDivisor;
         int padding = (desiredDivisor - remainder) % desiredDivisor;
         int desiredLength = array.length + padding;
