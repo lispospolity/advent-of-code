@@ -20,41 +20,16 @@ public class Barcode {
     private void buildBarcode() {
         char[] barcodeArray = initialBarcode.toCharArray();
 
-        int shortestGroup = getShortestGroup(barcodeArray);
-
-        if (shortestGroup <= 1) {
-            shortestLength = 1;
-            return;
-        }
-
         shortestLength = findShortestCode(barcodeArray, 1);
     }
 
-    private int getShortestGroup(char[] barcodeArray) {
-        int shortest = 0;
-
-        for (int i = 0; i < barcodeArray.length; i++) {
-            if (barcodeArray[i] == '?') continue;
-
-            for (int j = i+1; j < barcodeArray.length; j++) {
-                if (barcodeArray[j] == '?') continue;
-
-                shortest = j - i + 1;
-            }
-        }
-        return shortest;
-    }
-
     private int findShortestCode(char[] barcodeArray, int groupLength) {
-        if (hasOnlyOneUniqueColor(barcodeArray)) return 1;
-
         while (groupLength <= barcodeArray.length) {
             char[] paddedArray = applyPaddingToArray(barcodeArray, groupLength);
             char[][] arrays = splitArrayToGroups(paddedArray, groupLength);
 
             try {
                 mergeArrays(arrays);
-
                 break;
             } catch (InvalidMergeException ex) {
                 groupLength++;
@@ -62,19 +37,6 @@ public class Barcode {
         }
 
         return groupLength;
-    }
-
-    private boolean hasOnlyOneUniqueColor(char[] barcodeArray) {
-        char firstColor = '?';
-
-        for (char character : barcodeArray) {
-            if (character == '?') continue;
-
-            if (firstColor == '?') firstColor = character;
-            else if (firstColor != character) return false;
-        }
-
-        return true;
     }
 
     private char[] applyPaddingToArray(char[] array, int desiredDivisor) {
