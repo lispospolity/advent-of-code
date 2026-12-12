@@ -1,8 +1,8 @@
-import day_4.Solution;
+import day_5.Solution;
 
 void main() {
     Solution solution = new Solution();
-    int sol = solution.getPartTwo();
+    int sol = solution.getPartOne();
 
     System.out.println(sol);
 }
